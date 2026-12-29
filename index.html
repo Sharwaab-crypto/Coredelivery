@@ -1227,7 +1227,7 @@ function openCheckout(direct){
       <div class="pc" id="pcQ" onclick="setPay('QPay')">📱 QPay</div>
     </div>
     <div class="total-row"><span>Нийт</span><span>${fmt(total)}</span></div>
-    <div class="free-ship">🚚 Хүргэлт үнэгүй · Төлбөр төлөгдсөний маргааш 12:00–18:00-д хүргэнэ</div>
+    <div class="free-ship">🚚 Хүргэлт үнэгүй · Төлбөр төлөгдсөний маргааш 10:00–18:00-д хүргэнэ</div>
     <div class="alert" id="coErr" style="margin-top:10px"></div>
     <button class="nf-btn" onclick="submitOrder()">Захиалга үүсгэх</button>`;
   openOv('ovCheckout');
@@ -1337,7 +1337,7 @@ function showPaid(order){
     <div class="paid-ok">
       <div class="big">✅</div>
       <h3>Төлбөр амжилттай!</h3>
-      <p class="muted">Захиалга ${order.id} баталгаажлаа.<br>Төлбөр төлөгдсөний маргааш (12:00–18:00) таны гарт очих болно.</p>
+      <p class="muted">Захиалга ${order.id} баталгаажлаа.<br>Төлбөр төлөгдсөний маргааш (10:00–18:00) таны гарт очих болно.</p>
     </div>`;
 }
 function showSuccess(order){
@@ -1346,7 +1346,7 @@ function showSuccess(order){
     <div class="paid-ok">
       <div class="big">✅</div>
       <h3>Захиалга амжилттай!</h3>
-      <p class="muted">Захиалга ${order.id} бүртгэгдлээ.<br>Хүргэлтийн үед бэлнээр төлнө үү.<br>Маргааш 12:00–18:00-д хүргэнэ.</p>
+      <p class="muted">Захиалга ${order.id} бүртгэгдлээ.<br>Хүргэлтийн үед бэлнээр төлнө үү.<br>Маргааш 10:00–18:00-д хүргэнэ.</p>
     </div>`;
   openOv('ovInfo');
 }
