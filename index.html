@@ -315,7 +315,28 @@
   .hm h2{font-size:25px; line-height:1.2; font-weight:800; letter-spacing:-.6px; text-wrap:balance;}
   .hm h3{font-size:16px; line-height:1.35; font-weight:700;}
   .hm p{font-size:15px; line-height:1.55;}
-  .hm-hero{padding-bottom:0;}
+  .hm-hero{position:relative; padding-bottom:210px; background:linear-gradient(#0C2224 12%,#12393B 55%,#1F6460);}
+  .hm-hero > *{position:relative;}
+  /* Арын дүрслэл: хот, зам, хүргэлтийн машинууд */
+  .hm-hero > .hs{position:absolute; inset:0; overflow:hidden; pointer-events:none;}
+  .hs svg{display:block;}
+  .hs-city{position:absolute; left:0; bottom:74px; width:100%; height:max(190px,15vw);}
+  .hs-road{position:absolute; left:0; right:0; bottom:0; height:76px; background:#071A1C; border-top:3px solid #2A5658;}
+  .hs-road::before{content:''; position:absolute; left:0; right:0; top:36px; height:3px;
+    background:repeating-linear-gradient(90deg,#A8EADD 0 26px,transparent 26px 58px); opacity:.45;}
+  .hs-v{position:absolute; left:0; width:100%; bottom:7px; animation:hsR 10s linear infinite;}
+  .hs-l{bottom:38px; animation-name:hsL; animation-duration:14s;}
+  .hs-l > svg{transform:scaleX(-1) scale(.8); transform-origin:70px 100%;}
+  .hs-1{animation-delay:-5s;} .hs-3{animation-delay:-2s;} .hs-4{animation-delay:-7s;}
+  .hs-2, .hs-5{display:none;}
+  .hs-wh{animation:hsW .7s linear infinite;}
+  .hs-tw path{animation:hsT 6s ease-in-out infinite;}
+  .hs-pin{animation:hsP 2.1s ease-in-out infinite;}
+  @keyframes hsR{from{transform:translateX(-150px)} to{transform:translateX(100%)}}
+  @keyframes hsL{from{transform:translateX(100%)} to{transform:translateX(-150px)}}
+  @keyframes hsW{to{transform:rotate(360deg)}}
+  @keyframes hsT{0%,40%{opacity:.75} 55%,85%{opacity:0} 100%{opacity:.75}}
+  @keyframes hsP{0%,100%{transform:none} 50%{transform:translateY(-7px)}}
   .hm-lead{color:#A8EADD; margin-top:14px;}
   .hm-acts{display:flex; flex-wrap:wrap; gap:10px; margin-top:24px;}
   .hm-btn{display:inline-block; border:1px solid #35D0BA; border-radius:99px; padding:14px 22px;
@@ -330,16 +351,16 @@
   .hm-svg{display:block; width:100%; height:auto; margin-top:30px; overflow:visible;}
   .hz{cursor:pointer;}
   .hz-a{stroke:#0C2224; stroke-width:7; stroke-linejoin:round; transition:fill .3s;}
-  .hz-w .hz-a{fill:#0F5E58;} .hz-n .hz-a{fill:#147368;} .hz-e .hz-a{fill:#116A61;} .hz-s .hz-a{fill:#0D4F4C;}
-  .hz-r{fill:none; stroke:#A8EADD; stroke-opacity:.22; stroke-width:3; transition:stroke .3s;}
+  .hz-w .hz-a{fill:#FFA74F;} .hz-n .hz-a{fill:#93D592;} .hz-e .hz-a{fill:#78B9FF;} .hz-s .hz-a{fill:#B898E8;}
+  .hz-r{fill:none; stroke:#0C2224; stroke-opacity:.2; stroke-width:3; transition:stroke-opacity .3s;}
   .hz-go{fill:none; stroke:#fff; stroke-width:11; stroke-linecap:round; stroke-dasharray:.1 120; opacity:0;}
-  .hz-p{fill:#A8EADD; transition:fill .3s;}
-  .hz-t{fill:#DDF5F0; font-size:40px; font-weight:600; opacity:0; transition:opacity .2s, fill .3s;}
-  .hz.on .hz-a{fill:#35D0BA;}
-  .hz.on .hz-r{stroke:#0C2224; stroke-opacity:.35;}
+  .hz-p{fill:#0C2224;}
+  .hz-t{fill:#0C2224; font-size:40px; font-weight:600; opacity:0; transition:opacity .2s;}
+  .hz-o{fill:none; stroke:#fff; stroke-width:9; stroke-linejoin:round; opacity:0; transition:opacity .2s;}
+  .hz.on .hz-o{opacity:1;}
+  .hz.on .hz-r{stroke-opacity:.5;}
   .hz.on .hz-go{opacity:1; animation:hmGo 3s linear infinite;}
-  .hz.on .hz-p{fill:#0C2224;}
-  .hz.on .hz-t{fill:#0C2224; opacity:1;}
+  .hz.on .hz-t{opacity:1;}
   .hz-c, .hz-l{pointer-events:none;}
   .hm-svg circle.hz-w{fill:none; stroke:#F7FCFB; stroke-width:4; opacity:0; transform-origin:612px 404px;
     animation:hmWave 3s ease-out infinite;}
@@ -350,9 +371,10 @@
   .hm-zone{background:#123032; border:1px solid #1E4749; border-radius:14px; padding:14px; text-align:left;
     color:#F7FCFB; cursor:pointer; transition:border-color .2s, background .2s; vertical-align:top;
     display:flex; flex-direction:column; gap:6px;}
-  .hm-zone b{font-size:15px; font-weight:700;}
+  .hm-zone b{font-size:15px; font-weight:700; display:flex; align-items:center; gap:8px;}
+  .hm-zone b::before{content:''; width:12px; height:12px; border-radius:4px; background:var(--z); flex:none;}
   .hm-zone span{font-size:13.5px; line-height:1.5; color:#B9D3CF;}
-  .hm-zone[aria-pressed=true]{border-color:#35D0BA; background:#16403F;}
+  .hm-zone[aria-pressed=true]{border-color:var(--z); background:#16403F;}
   .hm-nw{white-space:nowrap;}
   .hm-light{background:#F7FCFB; color:#0C2224;}
   .hm-price{display:grid; gap:10px; margin-top:20px;}
@@ -386,6 +408,7 @@
     font-weight:800; letter-spacing:-1px; margin-top:16px; white-space:nowrap;}
   .hm-end p{color:#D5F3EC; margin-top:14px;}
   @media (prefers-reduced-motion:reduce){
+    .hs *{animation-play-state:paused !important;}
     .hm-svg .hz.on .hz-go, .hm-svg circle.hz-w{animation:none; opacity:0;}
   }
   /* ================= КОМПЬЮТЕР: жинхэнэ вэбсайт харагдац ================= */
@@ -447,13 +470,15 @@
     .hm .hm-lead{font-size:19px; margin-top:20px;}
     .hm-acts{margin-top:32px;}
     .hm-hero{display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:40px; align-items:center;
-      padding-top:44px; padding-bottom:0;}
+      padding-top:44px; padding-bottom:230px;}
+    .hs-v{display:block; animation-duration:17s;} .hs-l{animation-duration:23s;}
+    .hs-2{animation-delay:-16s;} .hs-3{animation-delay:-3s;} .hs-4{animation-delay:-8.5s;} .hs-5{animation-delay:-14s;}
     .hm-svg{margin-top:0;}
     .hz-t{font-size:27px; opacity:1;}
     .hm-zwrap{padding-top:44px;}
     .hm-zones{grid-template-columns:repeat(4,1fr); gap:14px; margin-top:26px;}
     .hm-zone{padding:18px;}
-    .hm-zone:hover{border-color:#35D0BA;}
+    .hm-zone:hover{border-color:var(--z);}
     .hm-zone b{font-size:17px;} .hm-zone span{font-size:14.5px;}
     .hm-price{grid-template-columns:7fr 5fr; gap:16px; margin-top:30px;}
     .hm-price > div{padding:36px; gap:72px; border-radius:28px;}
@@ -582,6 +607,16 @@
     <section id="tab-home">
       <div class="hm">
         <div class="hm-pad hm-hero">
+          <div class="hs" aria-hidden="true">
+            <svg class="hs-city" viewBox="0 0 2000 300" preserveAspectRatio="xMidYMax slice"><path d="M0 300V150L90 118L170 136L280 84L350 104L450 52L540 92L620 78L730 128L850 98L960 40L1060 86L1150 66L1270 122L1380 88L1480 110L1590 56L1690 100L1790 80L1900 126L2000 96V300Z" fill="#17494A"/><path d="M0 300V206L140 168L260 190L420 142L560 184L720 158L880 200L1040 154L1200 190L1360 150L1520 186L1680 148L1840 188L2000 160V300Z" fill="#123B3D"/><path d="M-10 300V221h84V300ZM78 300V231h104V300ZM186 300V200h70V300ZM198 200v-10h46v10ZM260 300V232h84V300ZM366 300V153h58V300ZM392 153v-16h5v16ZM446 300V215h104V300ZM558 300V244h104V300ZM670 300V224h46V300ZM724 300V232h46V300ZM778 300V183h58V300ZM804 183v-16h5v16ZM840 300V216h104V300ZM948 300V229h46V300ZM1016 300V227h84V300ZM1108 300V154h58V300ZM1134 154v-16h5v16ZM1174 300V223h58V300ZM1200 223v-16h5v16ZM1254 300V239h84V300ZM1346 300V236h46V300ZM1396 300V189h58V300ZM1422 189v-16h5v16ZM1462 300V153h46V300ZM1516 300V188h46V300ZM1570 300V236h84V300ZM1658 300V172h70V300ZM1670 172v-10h46v10ZM1750 300V219h84V300ZM1842 300V222h70V300ZM1854 222v-10h46v10ZM1934 300V220h104V300Z" fill="#0A2B2D"/><path d="M0 249h7v8h-7ZM0 266h7v8h-7ZM30 266h7v8h-7ZM133 242h7v8h-7ZM148 242h7v8h-7ZM88 259h7v8h-7ZM103 259h7v8h-7ZM226 211h7v8h-7ZM211 228h7v8h-7ZM226 228h7v8h-7ZM211 245h7v8h-7ZM226 245h7v8h-7ZM211 262h7v8h-7ZM300 243h7v8h-7ZM285 277h7v8h-7ZM315 277h7v8h-7ZM376 181h7v8h-7ZM376 198h7v8h-7ZM376 215h7v8h-7ZM376 232h7v8h-7ZM391 266h7v8h-7ZM471 226h7v8h-7ZM486 226h7v8h-7ZM516 226h7v8h-7ZM486 243h7v8h-7ZM501 243h7v8h-7ZM531 243h7v8h-7ZM486 260h7v8h-7ZM531 260h7v8h-7ZM501 277h7v8h-7ZM613 255h7v8h-7ZM628 255h7v8h-7ZM643 255h7v8h-7ZM680 235h7v8h-7ZM749 243h7v8h-7ZM734 260h7v8h-7ZM749 277h7v8h-7ZM788 228h7v8h-7ZM803 228h7v8h-7ZM788 245h7v8h-7ZM850 227h7v8h-7ZM865 227h7v8h-7ZM895 227h7v8h-7ZM910 227h7v8h-7ZM865 244h7v8h-7ZM910 244h7v8h-7ZM865 261h7v8h-7ZM895 261h7v8h-7ZM850 278h7v8h-7ZM880 278h7v8h-7ZM925 278h7v8h-7ZM1041 238h7v8h-7ZM1071 238h7v8h-7ZM1056 255h7v8h-7ZM1118 250h7v8h-7ZM1133 250h7v8h-7ZM1118 267h7v8h-7ZM1421 200h7v8h-7ZM1421 217h7v8h-7ZM1406 234h7v8h-7ZM1421 234h7v8h-7ZM1472 164h7v8h-7ZM1487 198h7v8h-7ZM1472 215h7v8h-7ZM1472 266h7v8h-7ZM1526 216h7v8h-7ZM1595 247h7v8h-7ZM1610 264h7v8h-7ZM1668 200h7v8h-7ZM1698 200h7v8h-7ZM1668 234h7v8h-7ZM1668 251h7v8h-7ZM1775 230h7v8h-7ZM1790 230h7v8h-7ZM1852 250h7v8h-7ZM1867 267h7v8h-7ZM1944 231h7v8h-7ZM1959 231h7v8h-7ZM1974 231h7v8h-7ZM1974 265h7v8h-7ZM2004 265h7v8h-7Z" fill="#FFD98A" opacity=".5"/><g class="hs-tw" fill="#FFD98A"><path d="M118 259h7v8h-7Z" style="animation-delay:-0.2s"/><path d="M163 276h7v8h-7Z" style="animation-delay:-6.0s"/><path d="M285 260h7v8h-7Z" style="animation-delay:-0.5s"/><path d="M300 277h7v8h-7Z" style="animation-delay:-0.6s"/><path d="M391 232h7v8h-7Z" style="animation-delay:-5.8s"/><path d="M583 272h7v8h-7Z" style="animation-delay:-4.4s"/><path d="M734 243h7v8h-7Z" style="animation-delay:-2.7s"/><path d="M1071 272h7v8h-7Z" style="animation-delay:-0.1s"/><path d="M1118 216h7v8h-7Z" style="animation-delay:-2.4s"/><path d="M1133 216h7v8h-7Z" style="animation-delay:-3.8s"/><path d="M1199 268h7v8h-7Z" style="animation-delay:-1.0s"/><path d="M1356 247h7v8h-7Z" style="animation-delay:-3.6s"/><path d="M1472 181h7v8h-7Z" style="animation-delay:-4.3s"/><path d="M1698 183h7v8h-7Z" style="animation-delay:-4.3s"/><path d="M1698 217h7v8h-7Z" style="animation-delay:-5.5s"/><path d="M1974 248h7v8h-7Z" style="animation-delay:-3.0s"/><path d="M2019 265h7v8h-7Z" style="animation-delay:-4.2s"/></g><g transform="translate(302 226)"><path class="hs-pin" style="animation-delay:-0.0s" d="M0 0C-5 -9 -13 -14 -13 -24A13 13 0 1 1 13 -24C13 -14 5 -9 0 0ZM0 -29A5 5 0 1 0 0 -19A5 5 0 1 0 0 -29Z" fill="#FFA74F"/></g><g transform="translate(807 177)"><path class="hs-pin" style="animation-delay:-0.7s" d="M0 0C-5 -9 -13 -14 -13 -24A13 13 0 1 1 13 -24C13 -14 5 -9 0 0ZM0 -29A5 5 0 1 0 0 -19A5 5 0 1 0 0 -29Z" fill="#93D592"/></g><g transform="translate(1296 233)"><path class="hs-pin" style="animation-delay:-1.4s" d="M0 0C-5 -9 -13 -14 -13 -24A13 13 0 1 1 13 -24C13 -14 5 -9 0 0ZM0 -29A5 5 0 1 0 0 -19A5 5 0 1 0 0 -29Z" fill="#78B9FF"/></g><g transform="translate(1693 166)"><path class="hs-pin" style="animation-delay:-2.1s" d="M0 0C-5 -9 -13 -14 -13 -24A13 13 0 1 1 13 -24C13 -14 5 -9 0 0ZM0 -29A5 5 0 1 0 0 -19A5 5 0 1 0 0 -29Z" fill="#B898E8"/></g></svg>
+            <div class="hs-road">
+              <div class="hs-v hs-l hs-1"><svg viewBox="0 0 140 66" width="140" height="66"><path d="M130 44L140 40V52L130 50Z" fill="#FFE9A8" opacity=".7"/><path d="M6 8Q6 3 11 3H88V54H6Z" fill="#78B9FF"/><path d="M88 14H106Q111 14 114 19L123 34L129 37Q132 39 132 43V54H88Z" fill="#F7FCFB"/><path d="M94 19H105Q108 19 110 22L117 34H94Z" fill="#0C2224"/><path d="M6 47H132V54H6Z" fill="#0B5F5A"/><circle cx="46" cy="25" r="11" fill="none" stroke="#0C2224" stroke-opacity=".55" stroke-width="2.4"/><circle cx="46" cy="25" r="6" fill="none" stroke="#0C2224" stroke-width="3"/><circle cx="46" cy="25" r="1.8" fill="#0C2224"/><g class="hs-wh" style="transform-origin:30px 54px"><circle cx="30" cy="54" r="10" fill="#071618"/><circle cx="30" cy="54" r="5.0" fill="#B9D3CF"/><path d="M25.0 54h10M30 49.0v10" stroke="#071618" stroke-width="1.6"/></g><g class="hs-wh" style="transform-origin:110px 54px"><circle cx="110" cy="54" r="10" fill="#071618"/><circle cx="110" cy="54" r="5.0" fill="#B9D3CF"/><path d="M105.0 54h10M110 49.0v10" stroke="#071618" stroke-width="1.6"/></g></svg></div>
+              <div class="hs-v hs-l hs-2"><svg viewBox="0 0 140 66" width="140" height="66"><path d="M130 44L140 40V52L130 50Z" fill="#FFE9A8" opacity=".7"/><path d="M6 8Q6 3 11 3H88V54H6Z" fill="#93D592"/><path d="M88 14H106Q111 14 114 19L123 34L129 37Q132 39 132 43V54H88Z" fill="#F7FCFB"/><path d="M94 19H105Q108 19 110 22L117 34H94Z" fill="#0C2224"/><path d="M6 47H132V54H6Z" fill="#0B5F5A"/><circle cx="46" cy="25" r="11" fill="none" stroke="#0C2224" stroke-opacity=".55" stroke-width="2.4"/><circle cx="46" cy="25" r="6" fill="none" stroke="#0C2224" stroke-width="3"/><circle cx="46" cy="25" r="1.8" fill="#0C2224"/><g class="hs-wh" style="transform-origin:30px 54px"><circle cx="30" cy="54" r="10" fill="#071618"/><circle cx="30" cy="54" r="5.0" fill="#B9D3CF"/><path d="M25.0 54h10M30 49.0v10" stroke="#071618" stroke-width="1.6"/></g><g class="hs-wh" style="transform-origin:110px 54px"><circle cx="110" cy="54" r="10" fill="#071618"/><circle cx="110" cy="54" r="5.0" fill="#B9D3CF"/><path d="M105.0 54h10M110 49.0v10" stroke="#071618" stroke-width="1.6"/></g></svg></div>
+              <div class="hs-v hs-3"><svg viewBox="0 0 140 66" width="140" height="66"><path d="M130 44L140 40V52L130 50Z" fill="#FFE9A8" opacity=".7"/><path d="M6 8Q6 3 11 3H88V54H6Z" fill="#35D0BA"/><path d="M88 14H106Q111 14 114 19L123 34L129 37Q132 39 132 43V54H88Z" fill="#F7FCFB"/><path d="M94 19H105Q108 19 110 22L117 34H94Z" fill="#0C2224"/><path d="M6 47H132V54H6Z" fill="#0B5F5A"/><circle cx="46" cy="25" r="11" fill="none" stroke="#0C2224" stroke-opacity=".55" stroke-width="2.4"/><circle cx="46" cy="25" r="6" fill="none" stroke="#0C2224" stroke-width="3"/><circle cx="46" cy="25" r="1.8" fill="#0C2224"/><g class="hs-wh" style="transform-origin:30px 54px"><circle cx="30" cy="54" r="10" fill="#071618"/><circle cx="30" cy="54" r="5.0" fill="#B9D3CF"/><path d="M25.0 54h10M30 49.0v10" stroke="#071618" stroke-width="1.6"/></g><g class="hs-wh" style="transform-origin:110px 54px"><circle cx="110" cy="54" r="10" fill="#071618"/><circle cx="110" cy="54" r="5.0" fill="#B9D3CF"/><path d="M105.0 54h10M110 49.0v10" stroke="#071618" stroke-width="1.6"/></g></svg></div>
+              <div class="hs-v hs-4"><svg viewBox="0 0 84 72" width="84" height="72"><rect x="2" y="16" width="28" height="27" rx="4" fill="#FFA74F"/><path d="M2 27h28" stroke="#0C2224" stroke-opacity=".35" stroke-width="3"/><path d="M10 47H46L52 54H64L58 26H66" fill="none" stroke="#F7FCFB" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M36 44L38 24Q39 18 45 20L58 30" fill="none" stroke="#35D0BA" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 44H50L52 55" fill="none" stroke="#A8EADD" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="46" cy="9" r="8" fill="#FFA74F"/><path d="M47 8h8v4h-8Z" fill="#0C2224"/><g class="hs-wh" style="transform-origin:16px 60px"><circle cx="16" cy="60" r="9" fill="#071618"/><circle cx="16" cy="60" r="4.5" fill="#B9D3CF"/><path d="M11.5 60h9M16 55.5v9" stroke="#071618" stroke-width="1.6"/></g><g class="hs-wh" style="transform-origin:66px 60px"><circle cx="66" cy="60" r="9" fill="#071618"/><circle cx="66" cy="60" r="4.5" fill="#B9D3CF"/><path d="M61.5 60h9M66 55.5v9" stroke="#071618" stroke-width="1.6"/></g></svg></div>
+              <div class="hs-v hs-5"><svg viewBox="0 0 140 66" width="140" height="66"><path d="M130 44L140 40V52L130 50Z" fill="#FFE9A8" opacity=".7"/><path d="M6 8Q6 3 11 3H88V54H6Z" fill="#F7FCFB"/><path d="M88 14H106Q111 14 114 19L123 34L129 37Q132 39 132 43V54H88Z" fill="#F7FCFB"/><path d="M94 19H105Q108 19 110 22L117 34H94Z" fill="#0C2224"/><path d="M6 47H132V54H6Z" fill="#0B5F5A"/><circle cx="46" cy="25" r="11" fill="none" stroke="#149286" stroke-opacity=".55" stroke-width="2.4"/><circle cx="46" cy="25" r="6" fill="none" stroke="#149286" stroke-width="3"/><circle cx="46" cy="25" r="1.8" fill="#149286"/><g class="hs-wh" style="transform-origin:30px 54px"><circle cx="30" cy="54" r="10" fill="#071618"/><circle cx="30" cy="54" r="5.0" fill="#B9D3CF"/><path d="M25.0 54h10M30 49.0v10" stroke="#071618" stroke-width="1.6"/></g><g class="hs-wh" style="transform-origin:110px 54px"><circle cx="110" cy="54" r="10" fill="#071618"/><circle cx="110" cy="54" r="5.0" fill="#B9D3CF"/><path d="M105.0 54h10M110 49.0v10" stroke="#071618" stroke-width="1.6"/></g></svg></div>
+            </div>
+          </div>
           <div>
             <h1>Таны хүргэлт, бидний хариуцлага</h1>
             <p class="hm-lead">Улаанбаатар хотын хүргэлтийн үйлчилгээ</p>
@@ -617,6 +652,7 @@
                 <path class="hz-r" d="M612 404Q722 565 905 632"/><path class="hz-go" d="M612 404Q722 565 905 632" pathLength="100" style="animation-delay:-2.25s"/>
               </g>
               <g class="hz hz-l" data-z="w">
+                <path class="hz-o" d="M280 22L302 27L327 49L348 51L378 68L395 74L430 76L458 96L462 121L473 147L472 157L460 168L460 178L467 186L482 188L488 193L488 235L498 264L498 287L495 294L460 327L450 345L449 367L460 391L465 416L464 428L457 437L400 472L359 513L346 514L334 507L293 508L265 521L239 543L209 558L199 568L177 577L162 576L148 583L130 583L60 602L47 583L45 561L34 547L28 526L12 504L11 478L25 437L27 397L50 367L49 338L40 312L54 271L52 231L79 181L139 121L156 97L164 76L191 51L227 47L250 30Z"/>
                 <circle class="hz-p" cx="273" cy="115" r="9"/><text class="hz-t" x="273" y="157" text-anchor="middle">Баруун салаа</text>
                 <circle class="hz-p" cx="134" cy="200" r="9"/><text class="hz-t" x="154" y="208" text-anchor="start">Зүүн салаа</text>
                 <circle class="hz-p" cx="97" cy="295" r="9"/><text class="hz-t" x="117" y="303" text-anchor="start">Толгойт</text>
@@ -624,17 +660,20 @@
                 <circle class="hz-p" cx="70" cy="498" r="9"/><text class="hz-t" x="90" y="506" text-anchor="start">1000 машин</text>
               </g>
               <g class="hz hz-l on" data-z="n">
+                <path class="hz-o" d="M759 38L769 40L787 53L849 53L866 63L887 68L919 68L935 62L951 64L959 72L970 95L986 111L987 120L965 155L925 189L893 209L831 279L827 300L812 332L802 344L799 373L784 398L787 420L782 430L749 425L735 427L729 433L726 449L716 455L599 457L575 480L553 485L532 484L519 477L504 461L488 426L469 423L465 419L460 391L449 367L450 345L460 327L495 294L498 264L488 235L488 193L482 188L467 186L460 178L461 166L473 155L472 143L462 121L460 96L478 88L505 95L531 94L572 81L587 72L636 64L660 45L694 44L709 51L726 51L740 42Z"/>
                 <circle class="hz-p" cx="506" cy="157" r="9"/><text class="hz-t" x="518" y="205" text-anchor="start">Чингэлтэй</text>
                 <circle class="hz-p" cx="705" cy="108" r="9"/><text class="hz-t" x="705" y="150" text-anchor="middle">Салхит</text>
                 <circle class="hz-p" cx="925" cy="107" r="9"/><text class="hz-t" x="905" y="115" text-anchor="end">Бэлх зах</text>
               </g>
               <g class="hz hz-l" data-z="e">
+                <path class="hz-o" d="M990 119L1007 122L1036 147L1056 153L1067 166L1078 170L1086 178L1093 199L1111 210L1127 227L1142 234L1158 254L1170 279L1201 316L1208 369L1205 415L1214 428L1211 464L1198 508L1187 524L1173 531L1151 553L1144 567L1131 580L1112 595L1094 599L1051 626L1029 622L1016 614L991 611L979 615L959 605L908 551L892 543L864 517L847 509L787 435L783 406L799 373L802 344L816 324L828 297L829 283L837 270L865 244L893 209L954 166Z"/>
                 <circle class="hz-p" cx="1063" cy="212" r="9"/><text class="hz-t" x="1043" y="220" text-anchor="end">Монел</text>
                 <circle class="hz-p" cx="1136" cy="326" r="9"/><text class="hz-t" x="1116" y="334" text-anchor="end">Шар хад</text>
                 <circle class="hz-p" cx="1163" cy="418" r="9"/><text class="hz-t" x="1143" y="426" text-anchor="end">Хужирбулаг</text>
                 <circle class="hz-p" cx="1055" cy="562" r="9"/><text class="hz-t" x="1055" y="540" text-anchor="middle">Улиастай</text>
               </g>
               <g class="hz hz-l" data-z="s">
+                <path class="hz-o" d="M468 424L488 426L508 466L523 480L537 485L575 480L604 455L716 455L726 449L730 431L738 426L783 432L847 509L864 517L892 543L908 551L956 603L977 615L974 631L976 657L966 671L898 672L887 685L869 693L846 711L828 716L788 713L745 752L731 758L695 760L674 766L654 760L639 748L616 748L592 760L562 757L544 765L513 755L493 755L474 763L449 764L430 781L404 790L322 790L304 781L273 786L257 773L225 768L197 738L181 731L169 715L97 714L85 704L88 666L82 653L60 629L61 604L83 594L130 583L148 583L162 576L180 576L199 568L216 552L239 543L265 521L293 508L334 507L346 514L359 513L400 472L453 440Z"/>
                 <circle class="hz-p" cx="143" cy="672" r="9"/><text class="hz-t" x="163" y="680" text-anchor="start">Янгир дэлгүүр</text>
                 <circle class="hz-p" cx="494" cy="693" r="9"/><text class="hz-t" x="474" y="735" text-anchor="middle">Архивын ЕГ</text>
                 <circle class="hz-p" cx="717" cy="693" r="9"/><text class="hz-t" x="748" y="735" text-anchor="end">Зайсан</text>
@@ -648,10 +687,10 @@
         <div class="hm-pad hm-zwrap">
           <h2>41 бүсэд өдөр бүр <span class="hm-nw">10:00–18:00</span> цагт хүргэнэ</h2>
           <div class="hm-zones">
-            <button class="hm-zone" data-z="w" aria-pressed="false" onclick="hmZone('w')" onmouseenter="hmZone('w')"><b>Баруун бүс</b><span>Баруун салаа, Зүүн салаа, Толгойт, Тахилт, 1000 машин</span></button>
-            <button class="hm-zone" data-z="n" aria-pressed="true" onclick="hmZone('n')" onmouseenter="hmZone('n')"><b>Хойд төвийн бүс</b><span>Чингэлтэй, Салхит, Бэлх зах</span></button>
-            <button class="hm-zone" data-z="e" aria-pressed="false" onclick="hmZone('e')" onmouseenter="hmZone('e')"><b>Зүүн бүс</b><span>Монел, Шар хад, Хужирбулаг, Улиастай</span></button>
-            <button class="hm-zone" data-z="s" aria-pressed="false" onclick="hmZone('s')" onmouseenter="hmZone('s')"><b>Өмнөд бүс</b><span>Янгир дэлгүүр, Архивын ЕГ, Зайсан, Бага тэнгэр</span></button>
+            <button class="hm-zone" data-z="w" style="--z:#FFA74F" aria-pressed="false" onclick="hmZone('w')" onmouseenter="hmZone('w')"><b>Баруун бүс</b><span>Баруун салаа, Зүүн салаа, Толгойт, Тахилт, 1000 машин</span></button>
+            <button class="hm-zone" data-z="n" style="--z:#93D592" aria-pressed="true" onclick="hmZone('n')" onmouseenter="hmZone('n')"><b>Төвийн бүс</b><span>Чингэлтэй, Салхит, Бэлх зах</span></button>
+            <button class="hm-zone" data-z="e" style="--z:#78B9FF" aria-pressed="false" onclick="hmZone('e')" onmouseenter="hmZone('e')"><b>Зүүн бүс</b><span>Монел, Шар хад, Хужирбулаг, Улиастай</span></button>
+            <button class="hm-zone" data-z="s" style="--z:#B898E8" aria-pressed="false" onclick="hmZone('s')" onmouseenter="hmZone('s')"><b>Урд бүс</b><span>Янгир дэлгүүр, Архивын ЕГ, Зайсан, Бага тэнгэр</span></button>
           </div>
         </div>
         <div class="hm-pad hm-light">
