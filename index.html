@@ -769,7 +769,7 @@ async function loadShop(){
         if(d.banner)     banner = Object.assign(banner, d.banner);
         if(d.catBanners) siteContent.catBanners = d.catBanners;
         if(d.popup)      siteContent.popup   = Object.assign(siteContent.popup, d.popup);
-        if(d.contact && d.contact.address) siteContent.contact = d.contact;
+        if(d.contact)    siteContent.contact = d.contact;
         if(Array.isArray(d.branches)) siteContent.branches = d.branches;
       }
     }catch(e){ console.warn('Контент татахад алдаа:', e.message); }
