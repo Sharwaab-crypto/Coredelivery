@@ -16,7 +16,7 @@
     --brand:#12897B; --brand-dark:#0E6B60; --ok:#0e9f6e; --warn:#d97706;
     --line:#DFEAE8; --danger:#dc2626;
   }
-  *{box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,'Segoe UI',Roboto,'Noto Sans',sans-serif;}
+  *{box-sizing:border-box; margin:0; padding:0; font-family:Onest,-apple-system,'Segoe UI',Roboto,'Noto Sans',sans-serif;}
   body{background:#EEF4F3; display:flex; justify-content:center; min-height:100vh; padding:16px 0;}
   @media (max-width:520px){ body{padding:0;} .phone{max-width:100%; height:100dvh; border-radius:0; box-shadow:none;} }
   .phone{width:100%; max-width:420px; background:var(--bg); border-radius:24px; overflow:hidden;
@@ -28,33 +28,35 @@
   main > section{padding:16px; display:block;}
   #tab-store{padding:0;}
   /* Ангиллын товчнууд (баннерын доор) */
-  .cat-chips{display:flex; flex-wrap:wrap; gap:7px; padding:12px 16px 0;}
-  .cat-chip{background:#F8FBFA; border:1px solid #D3E3E0; border-radius:99px;
-    padding:6px 11px; color:#33504D; font-size:11.5px; font-weight:700; white-space:nowrap;
+  .cat-chips{display:flex; gap:8px; padding:16px 16px 2px; overflow-x:auto; scrollbar-width:none;}
+  .cat-chip{background:#fff; border:1px solid #D3E3E0; border-radius:99px;
+    padding:10px 16px; color:#33504D; font-size:13.5px; font-weight:600; white-space:nowrap;
     cursor:pointer; user-select:none;}
-  .cat-chip.sel{background:#0F7F75; border-color:#0F7F75; color:#fff;}
+  .cat-chip.sel{background:#0B5F5A; border-color:#0B5F5A; color:#fff;}
   /* Дэлгэрэнгүйн 2 товч */
   .dbtns{display:flex; gap:8px; margin-top:14px;}
   .dbtns .nf-btn{flex:1; margin:0; text-align:center; width:auto;}
-  .nf-btn.gray{background:#56716D;}
+  .nf-btn.gray{background:#fff; color:#0C2224; box-shadow:inset 0 0 0 1px #D3E3E0;}
   /* Дэлгүүрийн доод мэдээлэл */
-  .nf-footer{margin-top:26px; border-top:1px solid #F8FBFA; padding:18px 16px 10px;
-    color:#56716D; font-size:12.5px; line-height:2;}
-  .nf-footer b{color:#33504D; font-size:13.5px;}
+  .nf-footer{margin-top:44px; border-top:1px solid #DFEAE8; padding:28px 16px 16px;
+    color:#56716D; font-size:14px; line-height:1.55;}
+  .nf-footer b{display:block; color:#0C2224; font-size:22px; line-height:1.2; font-weight:800; letter-spacing:-.5px; margin-bottom:8px;}
   .foot-grid{display:flex; gap:18px; align-items:flex-start; flex-wrap:wrap;}
   .foot-grid > div{flex:1; min-width:200px;}
   .foot-img{width:100%; max-width:320px; border-radius:12px; object-fit:cover;
     border:1px solid #DFEAE8;}
+  .nf-line{display:flex; gap:9px; margin-top:7px;} .nf-line .nf-ic{margin-top:2px; color:#149286;}
   .branches{display:flex; flex-wrap:wrap; gap:14px; margin-top:14px;}
   .branch{flex:1 1 240px; min-width:220px; background:#fff; border:1px solid #DFEAE8;
-    border-radius:14px; padding:14px; line-height:1.9;}
-  .branch img{width:100%; height:130px; object-fit:cover; border-radius:10px;
-    margin-bottom:10px; display:block;}
-  .branch .bname{color:#0C2224; font-weight:800; font-size:14px; line-height:1.4; margin-bottom:4px;}
-  .map-btn{display:inline-block; margin-top:8px; background:#F8FBFA; border:1px solid #D3E3E0;
-    color:#0B5F5A; border-radius:99px; padding:7px 14px; font-size:12px; font-weight:700;
+    border-radius:24px; padding:12px 12px 18px;}
+  .branch img{width:100%; height:150px; object-fit:cover; border-radius:16px;
+    margin-bottom:14px; display:block;}
+  .branch .bname{color:#0C2224; font-weight:700; font-size:17px; line-height:1.4; padding:0 6px;}
+  .branch .nf-line{padding:0 6px;}
+  .map-btn{display:inline-block; margin:14px 6px 0; background:#fff; border:1px solid #D3E3E0;
+    color:#0B5F5A; border-radius:99px; padding:10px 18px; font-size:13.5px; font-weight:700;
     text-decoration:none;}
-  .map-btn:hover{background:#56716D;}
+  .map-btn:hover{border-color:#149286;}
   .br-edit{border:1px solid #D3E3E0; border-radius:12px; padding:12px; margin-top:10px;
     background:#F4F8F7;}
   .br-edit .brh{display:flex; justify-content:space-between; align-items:center;}
@@ -125,7 +127,8 @@
   .quote .ent-btn{margin-top:8px; padding:9px 14px;}
   .tab-n{display:inline-block; min-width:18px; margin-left:5px; padding:0 5px; border-radius:99px; background:#C2410C; color:#fff;
     font-size:11px; font-weight:700; font-style:normal; line-height:18px; text-align:center; vertical-align:1px;}
-  .btab .ic{position:relative;} .btab .tab-n{position:absolute; top:-4px; left:50%; margin-left:6px;}
+  .btab .ic{position:relative; height:24px;} .btab .ic svg{display:block; margin:0 auto;}
+  .btab .tab-n{position:absolute; top:-4px; left:50%; margin-left:6px;}
   .empty{color:var(--muted); font-size:13px; text-align:center; padding:14px 0;}
   .note{font-size:12px; color:var(--muted); line-height:1.5; margin-top:8px;}
   .alert{background:#fdeaea; color:var(--danger); border-radius:10px; padding:10px 12px; font-size:13px; margin-top:10px; display:none;}
@@ -153,14 +156,21 @@
   .nf-hero-tag{color:#7FE3D3; font-size:11px; font-weight:800; letter-spacing:2px;}
   .nf-hero-title{color:#fff; font-size:24px; font-weight:800; margin:2px 0;}
   .nf-hero-sub{color:#cfcfcf; font-size:13px;}
-  .nf-btn{display:inline-block; background:#0F7F75; color:#fff; border:none; border-radius:6px;
-    padding:9px 18px; font-size:14px; font-weight:800; cursor:pointer;}
-  .nf-btn:active{background:#0B5F5A;}
-  .nf-row{margin-top:18px; padding-left:16px;}
-  .nf-row-title{color:#0C2224; font-size:15px; font-weight:700; margin-bottom:8px;}
+  .nf-btn{display:inline-block; background:#0B5F5A; color:#fff; border:none; border-radius:99px;
+    padding:13px 20px; font-size:14.5px; font-weight:700; cursor:pointer;}
+  .nf-btn:active{background:#0E716B;}
+  .nf-row{margin-top:30px; padding-left:16px;}
+  .nf-row-title{display:flex; align-items:baseline; justify-content:space-between; gap:12px; padding-right:16px; margin-bottom:14px;
+    color:#0C2224; font-size:22px; line-height:1.2; font-weight:800; letter-spacing:-.5px;}
   .nf-scroll{display:flex; gap:10px; overflow-x:auto; padding:2px 16px 8px 0;
     scrollbar-width:none; -webkit-overflow-scrolling:touch;}
-  .nf-scroll::-webkit-scrollbar{display:none;}
+  .nf-more{flex:none; border:0; background:none; color:#0B5F5A; font-size:14px; font-weight:700; letter-spacing:0; cursor:pointer; padding:6px 0;}
+  .nf-more:hover{text-decoration:underline; text-underline-offset:4px;}
+  /* Ангилал, хайлт — бүх бараа нэг дор */
+  .nf-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px; padding-right:16px;}
+  .nf-grid .pcard{width:auto;}
+  .nf-ic{flex:none; vertical-align:-3px;}
+  .nf-scroll::-webkit-scrollbar, .cat-chips::-webkit-scrollbar{display:none;}
   .nf-card{min-width:112px; width:112px; height:158px; border-radius:8px; flex-shrink:0;
     display:flex; flex-direction:column; align-items:center; justify-content:center;
     cursor:pointer; transition:transform .15s; position:relative; overflow:hidden;}
@@ -175,48 +185,48 @@
   /* ---- TMS маягийн дэлгүүрийн нэмэлт ---- */
   .nf-topbar{display:flex; gap:10px; padding:12px 16px; align-items:center;
     background:#fff; position:sticky; top:0; z-index:6;}
-  .nf-topbar input{flex:1; background:#F8FBFA; border:1px solid #D3E3E0; border-radius:8px;
-    padding:9px 12px; color:#0C2224; font-size:14px;}
+  .nf-topbar input{flex:1; min-width:0; background:#fff; border:1px solid #D3E3E0; border-radius:99px;
+    padding:11px 18px; color:#0C2224; font-size:16px;}
   .nf-topbar input::placeholder{color:#6B7F7B;}
-  .nf-cart{position:relative; background:#F8FBFA; border:1px solid #D3E3E0; border-radius:8px;
-    padding:8px 12px; font-size:16px; cursor:pointer; color:#0C2224;}
+  .nf-cart{position:relative; display:flex; align-items:center; justify-content:center; width:44px; height:44px; flex:none;
+    background:#F4F8F7; border:1px solid #DFEAE8; border-radius:99px; cursor:pointer; color:#0C2224;}
   .nf-cart-badge{position:absolute; top:-7px; right:-7px; background:#0F7F75; color:#fff;
     font-size:10px; font-weight:800; border-radius:99px; padding:1px 6px;}
-  .rank{position:absolute; top:6px; left:6px; background:#0F7F75; color:#fff; font-size:10px;
-    font-weight:800; border-radius:5px; padding:2px 6px;}
+  .rank{position:absolute; top:8px; left:8px; background:#0B5F5A; color:#fff; font-size:11.5px;
+    font-weight:700; border-radius:99px; padding:4px 9px;}
   .card-old{color:#56716D; text-decoration:line-through; font-size:10px;}
   /* fixed — цонх ямагт харагдаж буй дэлгэцийн доод хэсгээс гарч ирнэ */
   .ov{position:fixed; inset:0; background:rgba(0,0,0,.72); display:none; z-index:50;
     align-items:flex-end; justify-content:center;}
   .ov.open{display:flex;}
   .sheet{background:#fff; width:100%; max-width:420px; max-height:85vh; overflow-y:auto;
-    border-radius:18px 18px 0 0; padding:18px 16px 24px; color:#0C2224;
+    border-radius:28px 28px 0 0; padding:22px 20px 26px; color:#0C2224;
     animation:slideUp .22s ease-out;}
   @keyframes slideUp{from{transform:translateY(40%);opacity:.4}to{transform:none;opacity:1}}
-  .sheet h3{font-size:17px; font-weight:800; margin-bottom:8px;}
-  .sheet .close{float:right; cursor:pointer; background:#56716D; border-radius:99px;
-    width:28px; height:28px; text-align:center; line-height:28px; font-size:13px; color:#fff;}
+  .sheet h3{font-size:21px; line-height:1.3; font-weight:800; letter-spacing:-.4px; margin-bottom:8px;}
+  .sheet .close{float:right; cursor:pointer; background:#F4F8F7; border:1px solid #DFEAE8; border-radius:99px;
+    width:36px; height:36px; text-align:center; line-height:34px; font-size:14px; color:#0C2224;}
   .sheet .muted{color:#56716D; font-size:12.5px;}
   .old-price{color:#56716D; text-decoration:line-through; font-size:13px; margin-right:6px;}
   .new-price{color:#0C2224; font-weight:800; font-size:19px;}
   .disc-badge{background:#0F7F75; color:#fff; border-radius:5px; font-size:11px;
     font-weight:800; padding:2px 6px; margin-left:6px; vertical-align:2px;}
   .qty{display:flex; align-items:center; gap:16px; margin:12px 0;}
-  .qty button{width:34px; height:34px; border-radius:8px; border:none; background:#56716D;
-    color:#fff; font-size:18px; cursor:pointer;}
+  .qty button{width:38px; height:38px; border-radius:99px; border:1px solid #D3E3E0; background:#fff;
+    color:#0C2224; font-size:18px; cursor:pointer;}
   .qty b{font-size:16px;}
   .info-btns{display:flex; gap:8px; margin:10px 0;}
-  .info-btns button{flex:1; background:#F8FBFA; border:1px solid #D3E3E0; color:#33504D;
-    border-radius:8px; padding:9px 4px; font-size:11.5px; cursor:pointer;}
+  .info-btns button{flex:1; background:#fff; border:1px solid #D3E3E0; color:#33504D;
+    border-radius:14px; padding:11px 4px; font-size:12.5px; font-weight:600; cursor:pointer;}
   .cart-line{display:flex; align-items:center; gap:10px; border-bottom:1px solid #DFEAE8;
     padding:10px 0; font-size:13.5px;}
   .cart-line .em2{font-size:26px;}
   .cart-line .rm{background:none; border:none; color:#0F7F75; cursor:pointer; font-size:15px;}
   .sheet input, .sheet select{width:100%; background:#F8FBFA; border:1px solid #D3E3E0;
-    border-radius:8px; padding:10px; color:#0C2224; font-size:14px; margin-top:4px;}
+    border-radius:14px; padding:12px 14px; color:#0C2224; font-size:16px; margin-top:6px;}
   .sheet label{color:#56716D; font-size:12.5px; font-weight:600; margin-top:10px; display:block;}
   .paychoice{display:flex; gap:8px; margin-top:6px;}
-  .paychoice .pc{flex:1; border:1px solid #D3E3E0; border-radius:10px; padding:10px;
+  .paychoice .pc{flex:1; border:1px solid #D3E3E0; border-radius:14px; padding:13px 10px;
     text-align:center; cursor:pointer; font-size:12.5px; font-weight:700; color:#33504D;}
   .pc.sel{border-color:#0F7F75; background:#E1F6F2; color:#0C2224;}
   .qr-box{width:190px; height:190px; margin:12px auto; background:#fff; border-radius:12px;
@@ -229,6 +239,7 @@
   .paid-ok{text-align:center; padding:18px 0;}
   .paid-ok .big{font-size:52px;}
   .sheet .nf-btn{width:100%; text-align:center; margin-top:14px;}
+  .sheet .nf-btn[style*="margin:0;background"]{width:auto; flex:none;}   /* зургийн хажуугийн 🗑 */
   .total-row{display:flex; justify-content:space-between; font-size:15px; font-weight:800;
     padding:12px 0 4px;}
   .free-ship{color:#0B7A55; font-size:12px; margin-top:2px;}
@@ -267,15 +278,16 @@
     padding:7px 10px;}
   .imghint b{color:#0B5F5A;}
   /* ---- TMS маягийн барааны карт ---- */
-  .pcard{width:150px; flex-shrink:0; cursor:pointer;}
-  .pcard-img{width:150px; height:200px; border-radius:14px; background-color:#DCEFEA;
+  .pcard{width:166px; flex-shrink:0; cursor:pointer; background:#fff; border:1px solid #DFEAE8; border-radius:22px;
+    padding:8px 8px 14px; transition:border-color .15s;}
+  .pcard-img{width:100%; height:176px; border-radius:15px; background-color:#F4F8F7;
     background-size:cover; background-position:center; position:relative;
     display:flex; align-items:center; justify-content:center; overflow:hidden;}
   .pcard-em{font-size:56px;}
-  .oos{position:absolute; inset:0; background:rgba(8,24,26,.62); display:flex;
+  .oos{position:absolute; inset:0; background:rgba(255,255,255,.66); display:flex;
     align-items:center; justify-content:center; z-index:3;}
-  .oos span{background:#123032; color:#fff; font-size:11.5px; font-weight:800;
-    letter-spacing:1px; border-radius:99px; padding:8px 16px;}
+  .oos span{background:#0C2224; color:#fff; font-size:12.5px; font-weight:700;
+    border-radius:99px; padding:8px 16px;}
   .fav{position:absolute; top:8px; right:8px; width:30px; height:30px; border-radius:99px;
     background:#fff; border:none; cursor:pointer; font-size:15px; color:#444;
     display:flex; align-items:center; justify-content:center; box-shadow:0 2px 6px rgba(0,0,0,.15);}
@@ -292,17 +304,17 @@
   @keyframes scrollL{from{transform:translateX(0)}to{transform:translateX(-50%)}}
   .pcb{flex:1; border:none; border-radius:99px; padding:9px 0; font-size:12px; font-weight:700;
     cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,.25);}
-  .pcb.pink{background:#0F7F75; color:#fff;}
-  .pcb.dark{background:#123032; color:#fff;}
-  .pcard-name{color:#0C2224; font-size:13px; font-weight:600; margin-top:8px; line-height:1.35;
-    min-height:35px; overflow:hidden;}
-  .pcard-row{display:flex; justify-content:space-between; align-items:center; margin-top:2px;}
-  .pcard-price{color:#0C2224; font-weight:800; font-size:14.5px;}
+  .pcb.pink{background:#0B5F5A; color:#fff;}
+  .pcb.dark{background:#fff; color:#0C2224;}
+  .pcard-name{color:#33504D; font-size:13.5px; font-weight:600; margin-top:12px; padding:0 6px; line-height:1.4;
+    height:2.8em; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;}
+  .pcard-row{display:flex; justify-content:space-between; align-items:center; margin-top:6px; padding:0 6px;}
+  .pcard-price{color:#0C2224; font-weight:800; font-size:17px; letter-spacing:-.3px;}
   .pcard-old{color:#56716D; text-decoration:line-through; font-size:11px; margin-right:5px; font-weight:600;}
   .pcard-rate{color:#56716D; font-size:12px;}
   /* Ангиллын баннер */
-  .cat-banner{height:92px; border-radius:12px; background-size:cover; background-position:center;
-    background-color:#F8FBFA; margin:0 16px 10px 0;}
+  .cat-banner{height:92px; border-radius:20px; background-size:cover; background-position:center;
+    background-color:#F4F8F7; margin:0 16px 14px 0;}
   /* Popup баннер */
   .ov.center{align-items:center; padding:24px;}
   .popup-card{background:#fff; border-radius:18px; max-width:340px; width:100%;
@@ -494,23 +506,26 @@
     .nf-hero-tag{font-size:12px;}
     .nf-hero-title{font-size:34px;}
     .nf-hero-sub{font-size:15px;}
-    .nf-btn{padding:11px 26px; font-size:15px;}
-                .cat-chips{padding:20px var(--gut) 0;}
-    .cat-chip{font-size:12.5px; padding:8px 16px; transition:background .15s;}
-    .cat-chip:hover{background:#D3E3E0;}
-    .cat-chip.sel:hover{background:#0F7F75;}
+    .nf-btn{padding:14px 26px; font-size:15px;}
+                .cat-chips{padding:28px var(--gut) 0; flex-wrap:wrap; overflow:visible;}
+    .cat-chip{font-size:14.5px; padding:11px 20px; transition:border-color .15s;}
+    .cat-chip:hover{border-color:#149286;}
+    .cat-chip.sel:hover{border-color:#0B5F5A;}
     /* Эгнээ хоёр талдаа ижил зайтай — контент 1240px хүрээнд тэгш багтана */
-    .nf-row{padding-left:var(--gut); padding-right:var(--gut); margin-top:28px;}
-    .cat-banner{margin-right:0;}
-    .nf-row-title{font-size:18px; margin-bottom:12px;}
-    .pcard{width:288px;}
-    .pcard-img{width:288px; height:340px;}
-    .pcard-img{transition:transform .2s;}
-    .pcard:hover .pcard-img{transform:scale(1.04);}
-    .pcard-name{font-size:15px; min-height:40px;}
-    .mtrack .pcard{margin-right:14px;}
-    .cat-banner{height:150px; margin-right:0; border-radius:14px;}
-    .nf-footer{padding:30px var(--gut) 18px; font-size:13px;}
+    .nf-row{padding-left:var(--gut); padding-right:var(--gut); margin-top:52px;}
+    .nf-row-title{font-size:30px; letter-spacing:-.9px; margin-bottom:20px; padding-right:0;}
+    .pcard{width:288px; padding:12px 12px 20px; border-radius:28px;}
+    .pcard-img{height:288px; border-radius:18px;}
+    .pcard:hover{border-color:#149286;}
+    .nf-more{font-size:15.5px;}
+    .nf-grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:18px; padding-right:0;}
+    .nf-grid .pcard{width:auto;} .nf-grid .pcard-img{height:auto; aspect-ratio:1;}
+    .pcard-name{font-size:15.5px; margin-top:16px;}
+    .mtrack .pcard{margin-right:18px;} .pcard-price{font-size:21px;}
+    .cat-banner{height:150px; margin-right:0; border-radius:28px; margin-bottom:20px;}
+    .nf-footer{padding:52px var(--gut) 28px; margin-top:72px; font-size:15px;}
+    .nf-footer b{font-size:30px; letter-spacing:-.9px;}
+    .branches{gap:20px; margin-top:24px;} .branch{border-radius:30px; padding:18px 18px 24px;} .branch img{height:220px; border-radius:20px;} .branch .bname{font-size:19px;}
     .foot-grid{gap:36px; align-items:center;}
     .foot-img{max-width:420px;}
     /* Нүүр */
@@ -585,8 +600,8 @@
     <nav class="webtabs" id="webtabs"></nav>
     <input id="webSearch" placeholder="Бараа хайх..."
       oninput="if(currentTab!=='store')showTab('store');document.getElementById('shopSearch').value=this.value;renderShop()">
-    <button class="nf-cart" onclick="openCart()">🛒<span id="cartCount2" class="nf-cart-badge" style="display:none">0</span></button>
-    <button class="nf-cart" id="adminKey2" onclick="showTab('admin')" title="Админ нэвтрэх">🔑</button>
+    <button class="nf-cart" onclick="openCart()" aria-label="Сагс"><svg class="nf-ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.5l2.2 11h10.6L21 7H6.2"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg><span id="cartCount2" class="nf-cart-badge" style="display:none">0</span></button>
+    <button class="nf-cart" id="adminKey2" onclick="showTab('admin')" title="Админ нэвтрэх" aria-label="Админ нэвтрэх"><svg class="nf-ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15.5" r="4"/><path d="m11 12.5 8.5-8.5M16 7.5l3 3"/></svg></button>
   </header>
   <main>
 
@@ -832,8 +847,8 @@
       <div class="nf">
         <div class="nf-topbar">
           <input id="shopSearch" placeholder="Бараа хайх..." oninput="renderShop()">
-          <button class="nf-cart" onclick="openCart()">🛒<span id="cartCount" class="nf-cart-badge" style="display:none">0</span></button>
-          <button class="nf-cart" id="adminKey" onclick="showTab('admin')" title="Админ нэвтрэх">🔑</button>
+          <button class="nf-cart" onclick="openCart()" aria-label="Сагс"><svg class="nf-ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.5l2.2 11h10.6L21 7H6.2"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg><span id="cartCount" class="nf-cart-badge" style="display:none">0</span></button>
+          <button class="nf-cart" id="adminKey" onclick="showTab('admin')" title="Админ нэвтрэх" aria-label="Админ нэвтрэх"><svg class="nf-ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15.5" r="4"/><path d="m11 12.5 8.5-8.5M16 7.5l3 3"/></svg></button>
         </div>
         <div id="shopHero"></div>
         <div class="nf-flash" id="orderOk"></div>
@@ -893,8 +908,19 @@ let currentTab = 'home';    // апп нээгдэхэд Нүүрээс эхэл
 const ADMIN_PASS = '1234'; // Демо. Жинхэнэ хувилбарт сервер дээр шалгана.
 
 let myRole = 'pending';   // 'admin' | 'worker' | 'pending'
+// Цэс, дэлгүүрийн шугаман дүрс
+const svgIc = (d,w=17)=>`<svg class="nf-ic" width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const IC = {
+  home:'<path d="M4 11 12 4l8 7v9h-5.5v-5.5h-5V20H4Z"/>',
+  store:'<path d="M5 8h14l1 12H4Z"/><path d="M8.5 10.5V7a3.5 3.5 0 0 1 7 0v3.5"/>',
+  search:'<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3"/>',
+  pin:'<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.800 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>',
+  phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2Z"/>',
+  clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/>',
+  mail:'<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m4 7 8 6 8-6"/>',
+};
 function tabDefs(){
-  if(!isAdmin) return [['home','🏠','Нүүр'],['store','🛍','Дэлгүүр'],['check','🔍','Шалгах']];
+  if(!isAdmin) return [['home',svgIc(IC.home,24),'Нүүр'],['store',svgIc(IC.store,24),'Дэлгүүр'],['check',svgIc(IC.search,24),'Шалгах']];
   if(myRole === 'worker')
     return [['worker','📸','Ажилтан'],['list','📋','Хүргэлт'],['logout','🚪','Гарах']];
   return [['worker','📸','Ажилтан'],['list','📋','Хүргэлт'],['shopadm','🛍','Бараа'],
@@ -1219,7 +1245,7 @@ function cardHtml(p, rank){
     <div class="pcard-name">${p.name}</div>
     <div class="pcard-row">
       <span class="pcard-price">${p.discount?`<span class="pcard-old">${fmt(p.price)}</span>`:''}${fmt(u)}</span>
-      <span class="pcard-rate">★ ${p.rating||'-'}</span>
+      ${p.rating?`<span class="pcard-rate">★ ${p.rating}</span>`:''}
     </div>
   </div>`;
 }
@@ -1227,13 +1253,14 @@ function rowHtml(title, items, ranked, staticRow, bannerImg){
   if(!items.length) return '';
   const cards = items.map((p,i)=>cardHtml(p, ranked?i+1:0)).join('');
   const bn = bannerImg ? `<div class="cat-banner" style="background-image:url('${bannerImg}')"></div>` : '';
-  if(staticRow || items.length < 3){
-    // Цөөн бараатай эсвэл хайлтын үр дүн — энгийн гүйлгэдэг эгнээ
-    return `<div class="nf-row">${bn}<div class="nf-row-title">${title}</div>
-      <div class="nf-scroll">${cards}</div></div>`;
-  }
+  // Ангиллын эгнээнд «Бүгдийг үзэх» — тухайн ангиллын бүх барааг нээнэ
+  const more = !staticRow && catNames().includes(title)
+    ? `<button class="nf-more" onclick="setCat('${title.replace(/'/g,'')}')">Бүгдийг үзэх</button>` : '';
+  const head = `${bn}<div class="nf-row-title"><span>${title}</span>${more}</div>`;
+  if(staticRow) return `<div class="nf-row">${head}<div class="nf-grid">${cards}</div></div>`;
+  if(items.length < 3) return `<div class="nf-row">${head}<div class="nf-scroll">${cards}</div></div>`;
   // Зүүн тийш тасралтгүй урсана (хулгана очиход түр зогсоно)
-  return `<div class="nf-row">${bn}<div class="nf-row-title">${title}</div>
+  return `<div class="nf-row">${head}
     <div class="marquee"><div class="mtrack" style="--dur:${items.length*7}s">${cards}${cards}</div></div></div>`;
 }
 
@@ -1245,7 +1272,13 @@ const SHOP_INFO = {
   hours:'Даваа–Ням 10:00–21:00',
 };
 let catFilter = '';
-function setCat(c){ catFilter = c; renderShop(); }
+function setCat(c){
+  const main = document.querySelector('main'), top = document.getElementById('shopHero').offsetHeight;
+  catFilter = c; renderShop();
+  if(main.scrollTop > top) main.scrollTop = top;   // доороос дарсан бол ангиллын эхэнд очно
+  const box = document.querySelector('.cat-chips'), sel = box && box.querySelector('.sel');
+  if(sel) box.scrollLeft = sel.offsetLeft - 16;
+}
 // Баннерын агуулга — админы «Контент засах» цонхноос засна.
 // Хоосон талбар нь эхний bestseller барааны мэдээллээр автоматаар бөглөгдөнө.
 let banner = { image:'', video:'', tag:'', title:'', subtitle:'' };
@@ -1296,16 +1329,16 @@ function footerHtml(){
   const ct = siteContent.contact;
   const brs = branchList();
   return `<div class="nf-footer">
-    <b>Холбоо барих</b>${ct.email?` &nbsp;·&nbsp; ✉ ${esc(ct.email)}`:''}
+    <b>Холбоо барих</b>${ct.email?`<div class="nf-line">${svgIc(IC.mail)}${esc(ct.email)}</div>`:''}
     <div class="branches">
       ${brs.map(b=>`
         <div class="branch">
           ${b.image?`<img src="${b.image}" alt="">`:''}
           ${b.name?`<div class="bname">${esc(b.name)}</div>`:''}
-          ${b.address?`📍 ${esc(b.address)}<br>`:''}
-          ${b.phone?`☎ ${esc(b.phone)}<br>`:''}
-          ${b.hours?`🕐 ${esc(b.hours)}`:''}
-          ${b.map?`<br><a class="map-btn" href="${esc(b.map)}" target="_blank" rel="noopener">🗺 Газрын зураг дээр харах</a>`:''}
+          ${b.address?`<div class="nf-line">${svgIc(IC.pin)}<span>${esc(b.address)}</span></div>`:''}
+          ${b.phone?`<div class="nf-line">${svgIc(IC.phone)}<span>${esc(b.phone)}</span></div>`:''}
+          ${b.hours?`<div class="nf-line">${svgIc(IC.clock)}<span>${esc(b.hours)}</span></div>`:''}
+          ${b.map?`<a class="map-btn" href="${esc(b.map)}" target="_blank" rel="noopener">Газрын зураг дээр харах</a>`:''}
         </div>`).join('')}
     </div>
   </div>`;
@@ -1341,7 +1374,7 @@ function renderShop(){
   if(q){
     const found = shopProducts.filter(p=>(p.name+' '+(p.sku||'')+' '+(p.category||'')).toLowerCase().includes(q));
     box.innerHTML = (found.length
-      ? rowHtml('🔎 Хайлтын үр дүн ('+found.length+')', found, false, true)
+      ? rowHtml('Хайлтын үр дүн ('+found.length+')', found, false, true)
       : '<p style="color:#56716D;text-align:center;padding:24px 16px;font-size:13px">Илэрц олдсонгүй.</p>')
       + footerHtml();
     return;
@@ -1355,9 +1388,9 @@ function renderShop(){
     ${cats.map(c=>{const em=catEmoji(c); return `<div class="cat-chip ${c===catFilter?'sel':''}" onclick="setCat('${c.replace(/'/g,'')}')">${em?em+' ':''}${c}</div>`;}).join('')}
   </div>`;
   const rows = catFilter
-    ? rowHtml(catFilter, shopProducts.filter(p=>p.category===catFilter), false, false, siteContent.catBanners[catFilter])
-    : rowHtml('🔥 Эрэлттэй', best, true) +
-      rowHtml('💥 Хямдрал', sale, false) +
+    ? rowHtml(catFilter, shopProducts.filter(p=>p.category===catFilter), false, true, siteContent.catBanners[catFilter])
+    : rowHtml('Эрэлттэй', best, true) +
+      rowHtml('Хямдрал', sale, false) +
       cats.map(c=>rowHtml(c, shopProducts.filter(p=>p.category===c), false, false, siteContent.catBanners[c])).join('');
   box.innerHTML = chips + rows + footerHtml();
 }
@@ -1375,16 +1408,16 @@ function openDetail(id){
         ? `<div style="text-align:center;font-size:76px;padding:6px 0">${p.e}</div>`
         : `<div class="noimg lg">Зураг оруулаагүй</div>`)}
     <h3>${p.name}</h3>
-    <div class="muted">${p.category||''}${p.sku?' · '+p.sku:''} · ⭐ ${p.rating||'-'} · Үлдэгдэл: ${p.stock??'-'}</div>
+    <div class="muted">${p.category||''}${p.sku?' · '+p.sku:''} ${p.rating?'· ★ '+p.rating:''} · Үлдэгдэл: ${p.stock??'-'}</div>
     <div style="margin:10px 0">
       ${p.discount?`<span class="old-price">${fmt(p.price)}</span>`:''}
       <span class="new-price">${fmt(u)}</span>
       ${p.discount?`<span class="disc-badge">−${p.discount}%</span>`:''}
     </div>
     <div class="info-btns">
-      <button onclick="openInfo('description')">📄 Тайлбар</button>
-      <button onclick="openInfo('usage')">📋 Хэрэглэх заавар</button>
-      <button onclick="openInfo('caution')">⚠️ Анхаарах зүйлс</button>
+      <button onclick="openInfo('description')">Тайлбар</button>
+      <button onclick="openInfo('usage')">Хэрэглэх заавар</button>
+      <button onclick="openInfo('caution')">Анхаарах зүйлс</button>
     </div>
     <div class="qty">
       <button onclick="chQty(-1)">−</button><b id="dQtyView">1</b><button onclick="chQty(1)">+</button>
@@ -1392,8 +1425,8 @@ function openDetail(id){
     ${p.in_stock===false
       ? `<div class="nf-btn gray" style="width:100%;text-align:center;opacity:.7;cursor:default">Дууссан</div>`
       : `<div class="dbtns">
-      <button class="nf-btn gray" onclick="addToCart()">🛒 Сагслах</button>
-      <button class="nf-btn" onclick="buyNow()">⚡ Шууд авах — <span id="dSum">${fmt(u)}</span></button>
+      <button class="nf-btn gray" onclick="addToCart()">Сагслах</button>
+      <button class="nf-btn" onclick="buyNow()">Шууд авах <span id="dSum">${fmt(u)}</span></button>
     </div>`}`;
   openOv('ovDetail');
 }
@@ -1405,7 +1438,7 @@ function chQty(d){
 }
 function openInfo(field){
   const p = prod(curPid); if(!p) return;
-  const titles = {description:'📄 Тайлбар', usage:'📋 Хэрэглэх заавар', caution:'⚠️ Анхаарах зүйлс'};
+  const titles = {description:'Тайлбар', usage:'Хэрэглэх заавар', caution:'Анхаарах зүйлс'};
   document.getElementById('shInfo').innerHTML = `
     <span class="close" onclick="closeOv('ovInfo')">✕</span>
     <h3>${titles[field]}</h3>
@@ -1437,10 +1470,10 @@ function openCart(){
   const sh = document.getElementById('shCart');
   if(!cart.length){
     sh.innerHTML = `<span class="close" onclick="closeOv('ovCart')">✕</span>
-      <h3>🛒 Сагс</h3><p class="muted" style="text-align:center;padding:20px 0">Сагс хоосон байна.</p>`;
+      <h3>Сагс</h3><p class="muted" style="text-align:center;padding:20px 0">Сагс хоосон байна.</p>`;
   }else{
     const total = cart.reduce((s,c)=>s+unit(prod(c.id))*c.qty,0);
-    sh.innerHTML = `<span class="close" onclick="closeOv('ovCart')">✕</span><h3>🛒 Сагс</h3>` +
+    sh.innerHTML = `<span class="close" onclick="closeOv('ovCart')">✕</span><h3>Сагс</h3>` +
       cart.map(c=>{const p=prod(c.id); return `
         <div class="cart-line">
           ${p.image?`<img class="thumb" src="${p.image}" alt="">`:(p.e?`<span class="em2">${p.e}</span>`:'<div class="noimg sm"></div>')}
@@ -1450,10 +1483,10 @@ function openCart(){
             <b style="font-size:13px">${c.qty}</b>
             <button style="width:26px;height:26px;font-size:14px" onclick="cQty(${c.id},1)">+</button>
           </div>
-          <button class="rm" onclick="rmCart(${c.id})">🗑</button>
+          <button class="rm" onclick="rmCart(${c.id})" aria-label="Хасах">✕</button>
         </div>`;}).join('') +
       `<div class="total-row"><span>Нийт</span><span>${fmt(total)}</span></div>
-       <div class="free-ship">🚚 Хүргэлт ҮНЭГҮЙ — нэмэлт төлбөргүй</div>
+       <div class="free-ship">Хүргэлт ҮНЭГҮЙ — нэмэлт төлбөргүй</div>
        <button class="nf-btn" onclick="openCheckout()">Захиалах</button>`;
   }
   openOv('ovCart');
@@ -1483,7 +1516,7 @@ function openCheckout(direct){
   const total = src.reduce((s,c)=>s+unit(prod(c.id))*c.qty,0);
   document.getElementById('shCheckout').innerHTML = `
     <span class="close" onclick="closeOv('ovCheckout')">✕</span>
-    <h3>📦 Захиалга</h3>
+    <h3>Захиалга</h3>
     <label>Нэр *</label><input id="coName">
     <label>Утас *</label><input id="coPhone" inputmode="numeric" maxlength="8"
       oninput="this.value=this.value.replace(/\\D/g,'').slice(0,8)">
@@ -1491,11 +1524,11 @@ function openCheckout(direct){
     <label>Хот *</label><input id="coCity" value="Улаанбаатар">
     <label>Төлбөрийн хэлбэр</label>
     <div class="paychoice">
-      <div class="pc sel" id="pcC" onclick="setPay('cash')">💵 Бэлнээр (хүргэх үед)</div>
-      <div class="pc" id="pcQ" onclick="setPay('QPay')">📱 QPay</div>
+      <div class="pc sel" id="pcC" onclick="setPay('cash')">Бэлнээр (хүргэх үед)</div>
+      <div class="pc" id="pcQ" onclick="setPay('QPay')">QPay</div>
     </div>
     <div class="total-row"><span>Нийт</span><span>${fmt(total)}</span></div>
-    <div class="free-ship">🚚 Хүргэлт үнэгүй · Төлбөр төлөгдсөний маргааш 10:00–18:00-д хүргэнэ</div>
+    <div class="free-ship">Хүргэлт үнэгүй · Төлбөр төлөгдсөний маргааш 10:00–18:00-д хүргэнэ</div>
     <div class="alert" id="coErr" style="margin-top:10px"></div>
     <button class="nf-btn" onclick="submitOrder()">Захиалга үүсгэх</button>`;
   openOv('ovCheckout');
