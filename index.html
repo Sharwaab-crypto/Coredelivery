@@ -1549,20 +1549,22 @@ async function renderOrders(){
   try{ shopOrders = await sbGet('orders?select=*&order=created_at.desc'); }
   catch(e){ box.innerHTML='<p class="empty">Захиалга татахад алдаа гарлаа.</p>'; return; }
   if(!shopOrders.length){ box.innerHTML='<p class="empty">Захиалга алга.</p>'; return; }
+  // ⚠️ Захиалгын талбарууд гаднаас (anon) ирдэг — бүгдийг esc()-ээр шүүнэ.
+  //    id-г onclick дотор шууд бичихгүй, data-id-аар дамжуулна.
   box.innerHTML = shopOrders.map(o=>`
     <div class="reg">
       <div style="display:flex;justify-content:space-between;align-items:center">
-        <b style="font-size:13.5px">${o.id} · ${o.customer}</b>
+        <b style="font-size:13.5px">${esc(o.id)} · ${esc(o.customer)}</b>
         <span class="meta">${fmtDT(o.created_at||o.date)}</span>
       </div>
-      <div class="ochips">${o.items.map(i=>`<span class="ochip">${i.name} ×${i.qty}</span>`).join('')}</div>
+      <div class="ochips">${(Array.isArray(o.items)?o.items:[]).map(i=>`<span class="ochip">${esc(i&&i.name)} ×${esc(i&&i.qty)}</span>`).join('')}</div>
       <div class="meta" style="font-size:12.5px;color:var(--muted)">
-        📞 ${o.phone} &nbsp; 📍 ${o.city}, ${o.address}</div>
+        📞 ${esc(o.phone)} &nbsp; 📍 ${esc(o.city)}, ${esc(o.address)}</div>
       <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;flex-wrap:wrap;gap:6px">
-        <span>${payBadge(o)} <b style="font-size:13px">${fmt(o.total)}</b></span>
+        <span>${payBadge(o)} <b style="font-size:13px">${fmt(Number(o.total)||0)}</b></span>
         <span style="display:flex;gap:6px">
-          <button class="ent-btn ${o.entered?'on':''}" onclick="toggleEntered('${o.id}')">${o.entered?'Оруулсан ✓':'Оруулаагүй'}</button>
-          <button class="stat-btn" onclick="advStatus('${o.id}')">${o.status}${ORDER_FLOW.indexOf(o.status)<2?' →':''}</button>
+          <button class="ent-btn ${o.entered?'on':''}" data-id="${esc(o.id)}" onclick="toggleEntered(this.dataset.id)">${o.entered?'Оруулсан ✓':'Оруулаагүй'}</button>
+          <button class="stat-btn" data-id="${esc(o.id)}" onclick="advStatus(this.dataset.id)">${esc(o.status)}${ORDER_FLOW.indexOf(o.status)<2?' →':''}</button>
         </span>
       </div>
     </div>`).join('');
